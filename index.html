@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahil & kim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader">
+
+  <div class="spinner"></div>
+
+</div>
+
+<!-- Navbar -->
+<header>
+
+  <h1>Sahil & Kim</h1>
+  
+
+  <!-- Hamburger -->
+  <div class="menu-toggle" onclick="toggleMenu()">
+    ☰
+  </div>
+
+  <nav id="navMenu">
+
+    <a href="#">Home</a>
+    <a href="#">Shop</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="login.html">Login</a>
+
+    <button onclick="toggleDarkMode()">🌙</button>
+
+    <button onclick="toggleCart()">
+      Cart <span id="cartCount">0</span>
+    </button>
+
+    <input
+      type="text"
+      id="search"
+      placeholder="Search products..."
+      onkeyup="searchProducts()"
+    >
+    <a href="orders.html">Orders</a>
+
+  </nav>
+
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    
+    <p>Luxury Clothing Store</p>
+    <button>Shop Now</button>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products">
+  <h2 class="section-title">Featured Products</h2>
+  <div class="filters">
+
+  <button onclick="filterProducts('All')">
+    All
+  </button>
+
+  <button onclick="filterProducts('T-Shirts')">
+    T-Shirts
+  </button>
+
+  <button onclick="filterProducts('Hoodies')">
+    Hoodies
+  </button>
+
+  <button onclick="filterProducts('Jackets')">
+    Jackets
+  </button>
+
+</div>
+  <div class="product-container" id="products"></div>
+</section>
+
+<!-- Cart Sidebar -->
+<div id="cartSidebar" class="cart-sidebar">
+  <h2>Your Cart</h2>
+  <div id="cart"></div>
+  <p id="total"></p>
+  <button onclick="checkout()">Checkout</button>
+</div>
+
+<script src="script.js" defer></script>
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getFirestore,
+  getDocs,
+  collection
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+
+  apiKey: "YOUR_API_KEY",
+
+  authDomain: "YOUR_AUTH_DOMAIN",
+
+  projectId: "YOUR_PROJECT_ID",
+
+  storageBucket: "YOUR_STORAGE_BUCKET",
+
+  messagingSenderId: "YOUR_SENDER_ID",
+
+  appId: "YOUR_APP_ID"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+console.log("Firestore Connected!");
+
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Success | Sahil & Kim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="success-page">
+
+  <div class="success-box">
+
+    <h1>✅ Order Successful</h1>
+
+    <p>
+      Thank you for shopping with Sahil & Kim.
+    </p>
+
+    <h3 id="orderNumber"></h3>
+
+    <button onclick="goHome()">
+      Continue Shopping
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+// Random order number
+const orderId =
+  "SK" + Math.floor(Math.random() * 1000000);
+
+document.getElementById("orderNumber").innerText =
+  "Order ID: " + orderId;
+
+function goHome() {
+  window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

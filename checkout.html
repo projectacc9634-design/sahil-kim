@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout | Sahil & Kim</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Sahil & Kim</h1>
+</header>
+
+<div class="checkout-page">
+
+  <!-- LEFT SIDE -->
+  <div class="checkout-form">
+
+    <h2>Shipping Details</h2>
+
+    <input type="text" placeholder="Full Name">
+
+    <input type="text" placeholder="Address">
+
+    <input type="text" placeholder="City">
+
+    <input type="text" placeholder="Phone Number">
+
+    <button onclick="placeOrder()">
+      Pay Now
+    </button>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="order-summary">
+
+    <h2>Order Summary</h2>
+
+    <div id="orderItems"></div>
+
+    <h3 id="checkoutTotal"></h3>
+
+  </div>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+let cart =
+  JSON.parse(localStorage.getItem("cart")) || [];
+
+const orderItems =
+  document.getElementById("orderItems");
+
+const checkoutTotal =
+  document.getElementById("checkoutTotal");
+
+let total = 0;
+
+// ================= SHOW PRODUCTS =================
+
+cart.forEach(item => {
+
+  total += item.price;
+
+  orderItems.innerHTML += `
+
+    <div class="summary-item">
+
+      <img src="${item.image}">
+
+      <div>
+
+        <p>${item.name}</p>
+
+        <strong>₹${item.price}</strong>
+
+      </div>
+
+    </div>
+
+  `;
+
+});
+
+checkoutTotal.innerText =
+  "Total: ₹" + total;
+
+// ================= PAYMENT =================
+
+function placeOrder() {
+
+  if (cart.length === 0) {
+
+    alert("Cart is empty!");
+
+    return;
+
+  }
+
+  const options = {
+
+    key: "rzp_test_ScGu3rowOi7IAl",
+
+    amount: total * 100,
+
+    currency: "INR",
+
+    name: "Sahil & Kim",
+
+    description: "Luxury Fashion Order",
+
+    handler: function (response) {
+
+      let cart =
+        JSON.parse(localStorage.getItem("cart")) || [];
+
+      let orders =
+        JSON.parse(localStorage.getItem("orders")) || [];
+
+      const newOrder = {
+
+        items: cart,
+
+        date: new Date().toLocaleString(),
+
+        paymentId:
+          response.razorpay_payment_id
+
+      };
+
+      orders.push(newOrder);
+
+      localStorage.setItem(
+        "orders",
+        JSON.stringify(orders)
+      );
+
+      localStorage.removeItem("cart");
+
+      alert("Payment Successful!");
+
+      window.location.href =
+        "orders.html";
+
+    }
+
+  };
+
+  const rzp = new Razorpay(options);
+
+  rzp.open();
+
+}
+
+</script>
+
+</body>
+</html>
